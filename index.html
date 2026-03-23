@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மாணவர் சேர்க்கை - வகுப்பு கண்டறிதல்</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; text-align: center; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+        input { padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; font-size: 16px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px; }
+        button:hover { background-color: #218838; }
+        #result { margin-top: 20px; font-size: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>மாணவர் சேர்க்கை - தகுதியான வகுப்பு</h2>
+    <p>மாணவரின் பிறந்த தேதியைத் தேர்ந்தெடுக்கவும்:</p>
+    <input type="date" id="dob">
+    <button onclick="findClass()">வகுப்பைக் கண்டுபிடி</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function findClass() {
+        const dobInput = document.getElementById('dob').value;
+        if (!dobInput) {
+            alert("தயவுசெய்து பிறந்த தேதியைத் தேர்ந்தெடுக்கவும்!");
+            return;
+        }
+
+        const dob = new Date(dobInput);
+        const resultDiv = document.getElementById('result');
+        
+        // அட்டவணையின் அடிப்படையில் வகுப்புகள் (வகுப்பு பெயர், தொடக்க தேதி, முடிவு தேதி)
+        const schoolTerms = [
+            { name: "LKG", start: "2022-08-01", end: "2023-07-31" },
+            { name: "UKG", start: "2021-08-01", end: "2022-07-31" },
+            { name: "Class 1", start: "2020-08-01", end: "2021-07-31" },
+            { name: "Class 2", start: "2019-08-01", end: "2020-07-31" },
+            { name: "Class 3", start: "2018-08-01", end: "2019-07-31" },
+            { name: "Class 4", start: "2017-08-01", end: "2018-07-31" },
+            { name: "Class 5", start: "2016-08-01", end: "2017-07-31" },
+            { name: "Class 6", start: "2015-08-01", end: "2016-07-31" },
+            { name: "Class 7", start: "2014-08-01", end: "2015-07-31" },
+            { name: "Class 8", start: "2013-08-01", end: "2014-07-31" },
+            { name: "Class 9", start: "2012-08-01", end: "2013-07-31" },
+            { name: "Class 10", start: "2011-08-01", end: "2012-07-31" },
+            { name: "Class 11", start: "2010-08-01", end: "2011-07-31" },
+            { name: "Class 12", start: "2009-08-01", end: "2010-07-31" }
+        ];
+
+        let foundClass = "இந்தத் தேதிக்குரிய வகுப்புப் பட்டியல் இல்லை.";
+
+        for (let term of schoolTerms) {
+            let startDate = new Date(term.start);
+            let endDate = new Date(term.end);
+
+            if (dob >= startDate && dob <= endDate) {
+                foundClass = "தகுதியான வகுப்பு: " + term.name;
+                break;
+            }
+        }
+
+        resultDiv.innerHTML = foundClass;
+    }
+</script>
+
+</body>
+  </html>
